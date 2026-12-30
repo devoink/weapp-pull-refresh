@@ -1,6 +1,6 @@
 {
   "name": "weapp-pull-refresh",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "微信小程序下拉刷新组件，兼容 Skyline 与 WebView",
   "keywords": [
     "miniprogram",

@@ -69,13 +69,22 @@ refresher.finish()
 
 ## 配合 AI 使用
 
-仓库自带一份 [skill](./skills/weapp-pull-refresh/SKILL.md)，Cursor、Claude Code 等 AI 工具安装后，可以按正确的方式接入和排查本组件：
+把下面这段发给 Cursor、Claude Code 等 AI 工具即可，不需要提前安装依赖：
+
+```text
+阅读下面的文档，按其中的步骤给我的微信小程序页面接入下拉刷新。
+
+文档：https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/skills/weapp-pull-refresh/SKILL.md
+页面：<填页面路径>
+```
+
+项目里长期使用时，可以把它安装为 skill，之后涉及下拉刷新时 AI 会自动参考：
 
 ```bash
 npx skills add devoink/weapp-pull-refresh
 ```
 
-skill 也随 npm 包一起发布，位于 `node_modules/weapp-pull-refresh/skills`。
+无法访问 GitHub 时，安装依赖后让 AI 阅读 `node_modules/weapp-pull-refresh/skills/weapp-pull-refresh/SKILL.md`，内容与所装版本对应。
 
 ## 状态
 

@@ -34,13 +34,17 @@ function moveTo(owner, distance, transition) {
 }
 
 // 动画参数需与 index.js 中 _applyWorkletStyles 保持一致
-function setProgress(owner, progress) {
+function setProgress(owner, distance, dataset) {
+  var height = dataset.height
+  var start = dataset.turnStart
+  var progress = Math.min(distance / height, 1)
+  var turn = Math.min(Math.max(0, distance - start) / (height - start), 1)
   var opacity = Math.min(progress / 0.6, 1)
   var icon = owner.selectComponent('.ptr__icon-motion')
   var arrow = owner.selectComponent('.ptr__arrow-motion')
   var hint = owner.selectComponent('.ptr__hint-motion')
   if (icon) icon.setStyle({ opacity: opacity, transform: 'scale(' + (0.5 + 0.5 * progress) + ')' })
-  if (arrow) arrow.setStyle({ transform: 'rotate(' + Math.max(0, progress - 0.5) * 360 + 'deg)' })
+  if (arrow) arrow.setStyle({ transform: 'rotate(' + turn * 180 + 'deg)' })
   if (hint) hint.setStyle({ opacity: opacity })
 }
 
@@ -119,7 +123,7 @@ function onTouchMove(event, owner) {
   var distance = damp(undamp(state.base, state.viewport) + moved, state.viewport)
   moveTo(owner, distance)
   if (!state.held) {
-    setProgress(owner, Math.min(distance / dataset.height, 1))
+    setProgress(owner, distance, dataset)
     owner.callMethod('onPulling', { detail: { dy: distance } })
   }
   // 阻止页面跟随滚动
@@ -136,7 +140,7 @@ function onTouchEnd(event, owner) {
     moveTo(owner, height, SETTLE_TRANSITION)
   } else if (event.type !== 'touchcancel' && state.distance >= height) {
     state.held = true
-    setProgress(owner, 1)
+    setProgress(owner, height, event.currentTarget.dataset)
     moveTo(owner, height, SETTLE_TRANSITION)
     owner.callMethod('onRefresh')
   } else {
@@ -155,7 +159,7 @@ function onTriggeredChange(triggered, previous, owner, instance) {
   // 手指还按着时，本次手势不再响应
   state.pulling = false
   state.ignored = true
-  if (triggered) setProgress(owner, 1)
+  if (triggered) setProgress(owner, dataset.height, dataset)
   moveTo(owner, triggered ? dataset.height : 0, SETTLE_TRANSITION)
   if (!triggered) owner.callMethod('onRestore')
 }

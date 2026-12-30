@@ -4,6 +4,7 @@
   class="ptr"
   style="height: {{height}}; background: {{debug ? debugColors.list : background}};"
   data-height="{{refresherHeight}}"
+  data-turn-start="{{turnStart}}"
   data-skyline="{{isSkyline}}"
   data-enabled="{{enabled}}"
   triggered="{{triggered}}"

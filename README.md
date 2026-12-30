@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/pull.png" width="160" alt="下拉中"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/release.png" width="160" alt="松开刷新"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/loading.png" width="160" alt="正在刷新"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/done.png" width="160" alt="刷新成功"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/fail.png" width="160" alt="刷新失败"> |
 
-下拉时箭头随距离旋转。以上为 WebView，Skyline 下外观一致：
+箭头完整露出后，随下拉距离由朝下转为朝上。以上为 WebView，Skyline 下外观一致：
 
 <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/skyline.png" width="200" alt="Skyline 下正在刷新">
 

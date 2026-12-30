@@ -45,6 +45,7 @@ interface Fields {
   _pull?: Shared<number>
   _holding?: Shared<number>
   _pullHeight?: Shared<number>
+  _turnStart?: Shared<number>
 }
 
 type Methods = PullRefreshMethods & {
@@ -166,6 +167,8 @@ const data = {
   hintWidth: 0,
   // 上边距 + 图标文字 + 下边距，同时作为原生的触发阈值和停留高度
   refresherHeight: 40,
+  // 下拉到这个距离时箭头开始旋转，此时图标文字刚好完整露出
+  turnStart: 30,
   // 下拉距离超出刷新区高度的部分，仅用于调试标注
   overpull: 0,
   debugColors: DEBUG_COLORS,
@@ -208,6 +211,11 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
       const refresherHeight = Math.max(threshold, natural)
       if (refresherHeight !== this.data.refresherHeight) this.setData({ refresherHeight })
       if (this._pullHeight) this._pullHeight.value = refresherHeight
+
+      // 上边距很小时，至少留出四分之一的距离给旋转，避免箭头瞬间翻转
+      const turnStart = Math.min(natural - paddingTop, refresherHeight * 0.75)
+      if (turnStart !== this.data.turnStart) this.setData({ turnStart })
+      if (this._turnStart) this._turnStart.value = turnStart
     },
     'debug, refresherHeight, iconSize, height'() {
       if (!this._isReady || !this.properties.debug) return
@@ -457,6 +465,7 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
       this._pull = shared(0)
       this._holding = shared(0)
       this._pullHeight = shared(this.data.refresherHeight)
+      this._turnStart = shared(this.data.turnStart)
     },
 
     // 动画参数需与 pull.wxs 保持一致。
@@ -473,6 +482,7 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
       const pull = this._pull!
       const holding = this._holding!
       const height = this._pullHeight!
+      const start = this._turnStart!
 
       this.applyAnimatedStyle('.ptr__icon-motion', () => {
         'worklet'
@@ -484,8 +494,8 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
       })
       this.applyAnimatedStyle('.ptr__arrow-motion', () => {
         'worklet'
-        const progress = Math.min(pull.value / height.value, 1)
-        return { transform: `rotate(${Math.max(0, progress - 0.5) * 360}deg)` }
+        const turn = Math.min(Math.max(0, pull.value - start.value) / (height.value - start.value), 1)
+        return { transform: `rotate(${turn * 180}deg)` }
       })
       this.applyAnimatedStyle('.ptr__hint-motion', () => {
         'worklet'

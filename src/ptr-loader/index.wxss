@@ -28,25 +28,40 @@
   box-sizing: border-box;
   border-width: 3px;
   border-style: solid;
-  border-color: #555555;
-  border-top-color: #ffffff;
+  border-color: rgba(136, 136, 136, 0.3);
+  border-top-color: #888888;
   border-radius: 50%;
   animation: ptr-loader-spin 0.75s linear infinite;
 }
 
+/* Skyline 要求圆角元素四边颜色一致，因此用两个整圆叠加：底圈完整显示，亮圈只露出右上四分之一 */
 .ptr-loader__spinner--skyline {
   border-width: 0;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
 }
 
-.ptr-loader__hole {
-  width: 22px;
-  height: 22px;
+.ptr-loader__ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border-width: 3px;
+  border-style: solid;
   border-radius: 50%;
-  background-color: #111111;
+}
+
+.ptr-loader__quarter {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.ptr-loader__ring--arc {
+  left: -14px;
 }
 
 @keyframes ptr-loader-spin {

@@ -2,14 +2,14 @@
 export type RefreshState = 'pull' | 'release' | 'loading' | 'done' | 'fail'
 
 export interface FinishOptions {
-  /** 完成态停留时间，单位 ms，默认取属性 doneDuration */
+  /** 结果停留时间，单位 ms，默认取属性 doneDuration；success 为 false 时取 failDuration */
   duration?: number
   /** 传 false 等同于调用 fail() */
   success?: boolean
 }
 
 export interface FailOptions {
-  /** 失败态停留时间，单位 ms，默认 800 */
+  /** 失败态停留时间，单位 ms，默认取属性 failDuration */
   duration?: number
 }
 

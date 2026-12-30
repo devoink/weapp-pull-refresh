@@ -8,7 +8,7 @@
   </view>
 
   <view class="body" style="height: {{bodyHeight}}px;">
-    <pull-refresh id="refresher" debug="{{showDebug}}" height="{{bodyHeight}}px" bind:refresh="onRefresh">
+    <pull-refresh id="refresher" background="#111111" icon-color="#ffffff" icon-track-color="#555555" debug="{{showDebug}}" height="{{bodyHeight}}px" bind:refresh="onRefresh">
       <view class="list">
         <view class="item" wx:for="{{list}}" wx:key="id">{{item.text}}</view>
       </view>

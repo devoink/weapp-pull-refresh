@@ -13,7 +13,7 @@ Component({
     },
     color: {
       type: String,
-      value: '#ffffff'
+      value: '#888888'
     }
   },
 

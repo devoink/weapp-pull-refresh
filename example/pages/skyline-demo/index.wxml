@@ -8,7 +8,7 @@
   </view>
 
   <view class="body" style="height: {{bodyHeight}}px;">
-    <pull-refresh id="refresher" debug="{{showDebug}}" height="{{bodyHeight}}px" scroll-type="list" bind:refresh="onRefresh">
+    <pull-refresh id="refresher" background="#111111" icon-color="#ffffff" icon-track-color="#555555" debug="{{showDebug}}" height="{{bodyHeight}}px" scroll-type="list" bind:refresh="onRefresh">
       <view class="skyline-spacer"></view>
       <view class="item skyline-item" wx:for="{{list}}" wx:key="id">{{item.text}}</view>
       <view class="skyline-spacer skyline-spacer--bottom"></view>

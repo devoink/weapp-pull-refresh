@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/pull.png" width="160" alt="下拉中"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/release.png" width="160" alt="松开刷新"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/loading.png" width="160" alt="正在刷新"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/done.png" width="160" alt="刷新成功"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/fail.png" width="160" alt="刷新失败"> |
 
-箭头完整露出后，随下拉距离由朝下转为朝上。以上为 WebView，Skyline 下外观一致：
+箭头完整露出后，随下拉距离由朝下转为朝上。以上为 WebView，使用[深色配色](#颜色)；Skyline 下外观一致：
 
 <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/skyline.png" width="200" alt="Skyline 下正在刷新">
 
@@ -98,25 +98,48 @@ skill 也随 npm 包一起发布，位于 `node_modules/weapp-pull-refresh/skill
 | paddingTop | Number | `10` | 图标文字到刷新区顶部的边距，单位 px |
 | paddingBottom | Number | `10` | 图标文字到刷新区底部的边距，单位 px |
 | threshold | Number | `0` | 触发刷新的下拉距离，单位 px。`0` 表示等于刷新区高度；设得更大时，刷新区一并增高，多出部分加在上方 |
-| background | String | `#111111` | 组件背景 |
-| refresherBackground | String | 跟随 background | 刷新槽背景 |
+| background | String | `transparent` | 整个组件的底色，即列表后面露出的颜色。默认透明，显示页面背景 |
+| refresherBackground | String | 同 background，即 `transparent` | 下拉时顶部露出区域的底色，需要与列表区不同时再设置 |
+| minLoadingDuration | Number | `0` | “正在刷新”至少显示多久，单位 ms。请求很快时可设为 `400` 左右，避免一闪而过 |
 | doneDuration | Number | `1000` | 成功态停留时间，单位 ms |
-| lowerThreshold | Number | `50` | 距底部多远触发 `scrolltolower` |
+| failDuration | Number | `800` | 失败态停留时间，单位 ms |
+| lowerThreshold | Number | `50` | 列表滚到距底部多远时触发 `scrolltolower`，单位 px，用于上拉加载更多 |
 | showScrollbar | Boolean | `false` | 是否显示滚动条 |
-| enableBackToTop | Boolean | `true` | 点击状态栏回顶 |
+| enableBackToTop | Boolean | `true` | 列表快速回到顶部：iOS 点击状态栏，安卓双击标题栏（Skyline 下仅 iOS 支持） |
 | scrollType | String | Skyline 下默认 `list` | Skyline `scroll-view` 的 `type` |
 | pullText / releaseText / loadingText / doneText / failText | String | 见上表 | 各状态文案 |
+| textColor | String | `#888888` | 提示文字颜色 |
 | iconSize | Number | `20` | 箭头、loader、完成、失败图标的边长，单位 px |
-| iconColor | String | `#ffffff` | 图标主色 |
-| iconTrackColor | String | `#555555` | loader 轨道颜色 |
+| iconColor | String | `#888888` | 图标主色 |
+| iconTrackColor | String | `rgba(136, 136, 136, 0.3)` | loader 轨道颜色 |
 | debug | Boolean | `false` | 调试用，给刷新区、图标文字、列表区加底色并标注实测高度 |
+
+### 颜色
+
+默认背景透明、图标和文字为中性灰，深色和浅色页面都能直接用。效果图里的深色配色这样设置：
+
+```xml
+<pull-refresh
+  id="refresher"
+  background="#111111"
+  icon-color="#ffffff"
+  icon-track-color="#555555"
+  bind:refresh="onRefresh"
+>
+  <!-- 列表内容 -->
+</pull-refresh>
+```
+
+从 0.1.x 升级时，如果没有设置过颜色，加上这三项即可保持原来的外观。
+
+### 图标
 
 默认图标是四个独立组件，内部按 32px 设计稿等比缩放：
 
 | 组件 | 作用 | 主要属性 |
 | --- | --- | --- |
 | `ptr-arrow` | 下拉 / 松开箭头 | `size`、`color`、`direction`（`down` / `up`） |
-| `ptr-loader` | 刷新中圆环 | `size`、`color`、`trackColor`、`background` |
+| `ptr-loader` | 刷新中圆环 | `size`、`color`、`trackColor` |
 | `ptr-done` | 刷新成功勾号 | `size`、`color` |
 | `ptr-fail` | 刷新失败叉号 | `size`、`color` |
 
@@ -156,10 +179,10 @@ skill 也随 npm 包一起发布，位于 `node_modules/weapp-pull-refresh/skill
 
 | 方法 | 说明 |
 | --- | --- |
-| finish({ duration }?) | 刷新成功，展示完成态后收回 |
+| finish({ duration, success }?) | 刷新成功，展示完成态后收回；`success: false` 等同于调用 `fail()` |
 | fail({ duration }?) | 刷新失败，短暂停留后收回 |
 | trigger() | 主动打开刷新态并触发 `refresh` 事件 |
-| preview(state) | 调试用，预览 pull / release / loading / done / fail |
+| preview(state) | 调试用，预览 pull / release / loading / done / fail。预览盖在列表上方，背景透明时会与列表重叠 |
 | clearPreview() | 关闭预览 |
 
 ## Skyline / WebView 兼容说明
@@ -172,7 +195,7 @@ skill 也随 npm 包一起发布，位于 `node_modules/weapp-pull-refresh/skill
 - WebView 的下拉距离由手指实际位移换算，跟手比例为 `0.52 × (1 - 列表位移 / 可视高度)²`，用于对齐 Skyline 的原生回弹。可在 `pull.wxs` 顶部调整 `PULL_RATIO`（起始跟手比例，默认 `0.52`）和 `TOUCH_SLOP`（开始下拉前忽略的移动距离）；Skyline 的原生阻尼无法调整，改了前者两端手感会不一致。`pulling` 事件的 `dy` 是列表实际移动的距离。
 - WebView 下列表外层会多包一层 `view`，下拉时移动的是它；Skyline 下没有这一层。
 - pull / release 等状态切换仍走 JS，只在状态变化时 `setData`。
-- Skyline 在圆角元素上要求四边 `border-color` 一致，所以 loading 圆环在 Skyline 下改用 `conic-gradient` 绘制。
+- Skyline 在圆角元素上要求四边 `border-color` 一致，所以 loading 圆环在 Skyline 下改用两个整圆叠加绘制。
 - WebView 触发刷新时可能不会自动回顶，组件会先把 `scroll-top` 置 `0`。
 - 惯性滚动到顶部时直接停住，不会触发刷新，也不会露出刷新区；只有手指下拉才会触发。为此 WebView 下关闭了边界回弹，Skyline 下只在惯性阶段关闭。
 - Skyline 页面需要 `navigationStyle: custom`，并配置 `renderer: skyline`。

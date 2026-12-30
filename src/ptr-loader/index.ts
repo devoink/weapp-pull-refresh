@@ -13,15 +13,11 @@ Component({
     },
     color: {
       type: String,
-      value: '#ffffff'
+      value: '#888888'
     },
     trackColor: {
       type: String,
-      value: '#555555'
-    },
-    background: {
-      type: String,
-      value: '#111111'
+      value: 'rgba(136, 136, 136, 0.3)'
     }
   },
 

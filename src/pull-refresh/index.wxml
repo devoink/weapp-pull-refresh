@@ -81,7 +81,6 @@
               size="{{iconSize}}"
               color="{{iconColor}}"
               track-color="{{iconTrackColor}}"
-              background="{{debug ? debugColors.indicator : refresherBg}}"
             />
 
             <ptr-done
@@ -100,7 +99,7 @@
 
         <view class="ptr__hint-box" style="{{hintWidth ? 'width: ' + hintWidth + 'px;' : ''}}">
           <view class="ptr__hint-motion">
-            <text class="ptr__hint">{{hint}}</text>
+            <text class="ptr__hint" style="{{textColor ? 'color: ' + textColor + ';' : ''}}">{{hint}}</text>
           </view>
         </view>
       </view>
@@ -141,7 +140,6 @@
           size="{{iconSize}}"
           color="{{iconColor}}"
           track-color="{{iconTrackColor}}"
-          background="{{debug ? debugColors.indicator : refresherBg}}"
         />
 
         <ptr-done
@@ -158,7 +156,7 @@
       </view>
 
       <view class="ptr__hint-box" style="{{hintWidth ? 'width: ' + hintWidth + 'px;' : ''}}">
-        <text class="ptr__hint">{{hint}}</text>
+        <text class="ptr__hint" style="{{textColor ? 'color: ' + textColor + ';' : ''}}">{{hint}}</text>
       </view>
     </view>
   </view>

@@ -8,9 +8,11 @@
     <view
       wx:else
       class="ptr-loader__spinner ptr-loader__spinner--skyline"
-      style="background: conic-gradient({{color}} 0deg, {{color}} 90deg, {{trackColor}} 90deg, {{trackColor}} 360deg);"
     >
-      <view class="ptr-loader__hole" style="background: {{background}};"></view>
+      <view class="ptr-loader__ring" style="border-color: {{trackColor}};"></view>
+      <view class="ptr-loader__quarter">
+        <view class="ptr-loader__ring ptr-loader__ring--arc" style="border-color: {{color}};"></view>
+      </view>
     </view>
   </view>
 </view>

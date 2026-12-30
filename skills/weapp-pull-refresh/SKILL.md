@@ -70,7 +70,8 @@ TypeScript 项目：`import type { PullRefreshInstance } from 'weapp-pull-refres
 
 ## 常用定制
 
-- 颜色：`background`、`refresher-background`、`icon-color`、`icon-track-color`
+- 颜色：`background`、`refresher-background`、`text-color`、`icon-color`、`icon-track-color`。默认背景透明、图标和文字为中性灰，深浅页面通用，一般不用设置
+- 时长：`min-loading-duration`（“正在刷新”最短显示时间，默认 0）、`done-duration`、`fail-duration`，单位都是 ms
 - 尺寸：`icon-size`、`padding-top`、`padding-bottom`，单位都是 px，传数字
 - 文案：`pull-text`、`release-text`、`loading-text`、`done-text`、`fail-text`
 - 替换图标：抽象节点 `generic:ptr-arrow`、`generic:ptr-loader`、`generic:ptr-done`、`generic:ptr-fail`，自定义组件要实现对应默认组件的属性，详见 README

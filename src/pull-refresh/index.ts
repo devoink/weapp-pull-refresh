@@ -37,6 +37,9 @@ interface Fields {
   _doneTimer: Timer
   _failTimer: Timer
   _resetTimer: Timer
+  _settleTimer: Timer
+  _loadingStart: number
+  _restored: boolean
   _lastScrollTop: number
   _collapsingUntil: number
   _hintWidths: Partial<Record<RefreshState, number>>
@@ -69,6 +72,7 @@ type Methods = PullRefreshMethods & {
   _getHint(state: RefreshState): string
   _measureHints(): void
   _measureDebug(): void
+  _afterMinLoading(settle: () => void): void
   _clearTimers(): void
 }
 
@@ -96,15 +100,24 @@ const properties = {
   },
   background: {
     type: String,
-    value: '#111111'
+    value: 'transparent'
   },
   refresherBackground: {
     type: String,
     value: ''
   },
+  // “正在刷新”至少显示多久，避免请求太快时一闪而过
+  minLoadingDuration: {
+    type: Number,
+    value: 0
+  },
   doneDuration: {
     type: Number,
     value: 1000
+  },
+  failDuration: {
+    type: Number,
+    value: 800
   },
   lowerThreshold: {
     type: Number,
@@ -142,17 +155,21 @@ const properties = {
     type: String,
     value: HINTS.fail
   },
+  textColor: {
+    type: String,
+    value: '#888888'
+  },
   iconSize: {
     type: Number,
     value: 20
   },
   iconColor: {
     type: String,
-    value: '#ffffff'
+    value: '#888888'
   },
   iconTrackColor: {
     type: String,
-    value: '#555555'
+    value: 'rgba(136, 136, 136, 0.3)'
   },
   debug: {
     type: Boolean,
@@ -181,7 +198,7 @@ const data = {
   // 初始为 true、ready 后改为 false：值有变化才会同步到原生层
   ballisticRefresh: true,
   innerScrollType: '',
-  refresherBg: '#111111',
+  refresherBg: 'transparent',
   scrollTop: 0
 }
 
@@ -197,7 +214,7 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
   observers: {
     'background, refresherBackground'(background, refresherBackground) {
       this.setData({
-        refresherBg: refresherBackground || background || '#111111'
+        refresherBg: refresherBackground || background || 'transparent'
       })
     },
     'pullText, releaseText, loadingText, doneText, failText'() {
@@ -235,6 +252,9 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
       this._doneTimer = null
       this._failTimer = null
       this._resetTimer = null
+      this._settleTimer = null
+      this._loadingStart = 0
+      this._restored = false
       this._lastScrollTop = 0
       this._collapsingUntil = 0
       this._hintWidths = {}
@@ -246,7 +266,7 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
       this.setData({
         isSkyline,
         innerScrollType: isSkyline ? (this.properties.scrollType || 'list') : '',
-        refresherBg: this.properties.refresherBackground || this.properties.background || '#111111',
+        refresherBg: this.properties.refresherBackground || this.properties.background || 'transparent',
         hint: this.properties.pullText
       })
       if (isSkyline) this._createSharedValues()
@@ -322,6 +342,7 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
       if (this.data.state !== 'pull' && this.data.state !== 'release') {
         return
       }
+      this._restored = false
 
       let dy = (e.detail && e.detail.dy) || 0
       if (this.data.isSkyline) dy = Math.max(dy, -this._lastScrollTop)
@@ -335,6 +356,8 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
 
       this._clearTimers()
       this._setBounces(true)
+      this._loadingStart = Date.now()
+      this._restored = false
       this._setState('loading')
       this._setOverpull(0)
       this.triggerEvent('refresh')
@@ -372,10 +395,17 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
         this._resetTimer = null
         this._setState('pull')
       }, COLLAPSE_DURATION)
+      this._restored = true
       this.triggerEvent('restore')
     },
 
     onAbort() {
+      // Skyline 刷新结束收回后，原生会再回调一次 abort，并非用户中止，忽略它
+      if (this.data.isSkyline && this._restored) {
+        this._restored = false
+        return
+      }
+
       this._clearTimers()
       this.setData({
         triggered: false,
@@ -393,34 +423,38 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
         return
       }
 
-      this._clearTimers()
-
       if (!success) {
-        this.fail()
+        this.fail({ duration: options.duration })
         return
       }
 
-      this._setState('done')
-      this.triggerEvent('done')
+      this._afterMinLoading(() => {
+        this._setState('done')
+        this.triggerEvent('done')
 
-      const duration = typeof options.duration === 'number'
-        ? options.duration
-        : this.properties.doneDuration
+        const duration = typeof options.duration === 'number'
+          ? options.duration
+          : this.properties.doneDuration
 
-      this._doneTimer = setTimeout(() => {
-        this.setData({ triggered: false })
-      }, duration)
+        this._doneTimer = setTimeout(() => {
+          this.setData({ triggered: false })
+        }, duration)
+      })
     },
 
     fail(options = {}) {
-      this._clearTimers()
-      this._setState('fail')
-      this.triggerEvent('fail')
+      this._afterMinLoading(() => {
+        this._setState('fail')
+        this.triggerEvent('fail')
 
-      const duration = typeof options.duration === 'number' ? options.duration : 800
-      this._failTimer = setTimeout(() => {
-        this.setData({ triggered: false })
-      }, duration)
+        const duration = typeof options.duration === 'number'
+          ? options.duration
+          : this.properties.failDuration
+
+        this._failTimer = setTimeout(() => {
+          this.setData({ triggered: false })
+        }, duration)
+      })
     },
 
     trigger() {
@@ -582,7 +616,27 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
       })
     },
 
+    // 等“正在刷新”显示够 minLoadingDuration 再切换到成功或失败
+    _afterMinLoading(settle) {
+      this._clearTimers()
+      const rest = this.data.state === 'loading' && !this.data.previewing
+        ? this._loadingStart + this.properties.minLoadingDuration - Date.now()
+        : 0
+      if (rest <= 0) {
+        settle()
+        return
+      }
+      this._settleTimer = setTimeout(() => {
+        this._settleTimer = null
+        settle()
+      }, rest)
+    },
+
     _clearTimers() {
+      if (this._settleTimer) {
+        clearTimeout(this._settleTimer)
+        this._settleTimer = null
+      }
       if (this._doneTimer) {
         clearTimeout(this._doneTimer)
         this._doneTimer = null

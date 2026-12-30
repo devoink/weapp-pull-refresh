@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ptr-fail {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.ptr-fail__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  transform-origin: center center;
+}
+
+.ptr-fail__circle {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  left: 2px;
+  top: 2px;
+  box-sizing: border-box;
+  border-width: 3px;
+  border-style: solid;
+  border-color: #ffffff;
+  border-radius: 50%;
+}
+
+/* 两条线都以图标中心为圆心旋转，交叉成 × */
+.ptr-fail__arm {
+  position: absolute;
+  left: 9px;
+  top: 14.5px;
+  width: 14px;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transform-origin: center center;
+}
+
+.ptr-fail__arm--left {
+  transform: rotate(45deg);
+}
+
+.ptr-fail__arm--right {
+  transform: rotate(-45deg);
+}

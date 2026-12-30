@@ -1,0 +1,7 @@
+<view class="ptr-fail" style="width: {{size}}px; height: {{size}}px;">
+  <view class="ptr-fail__icon" style="transform: scale({{scale}});">
+    <view class="ptr-fail__circle" style="border-color: {{color}};"></view>
+    <view class="ptr-fail__arm ptr-fail__arm--left" style="background-color: {{color}};"></view>
+    <view class="ptr-fail__arm ptr-fail__arm--right" style="background-color: {{color}};"></view>
+  </view>
+</view>

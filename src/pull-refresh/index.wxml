@@ -75,13 +75,6 @@
               />
             </view>
 
-            <ptr-arrow
-              wx:if="{{state === 'fail'}}"
-              size="{{iconSize}}"
-              color="{{iconColor}}"
-              direction="down"
-            />
-
             <ptr-loader
               wx:if="{{state === 'loading'}}"
               size="{{iconSize}}"
@@ -92,6 +85,12 @@
 
             <ptr-done
               wx:if="{{state === 'done'}}"
+              size="{{iconSize}}"
+              color="{{iconColor}}"
+            />
+
+            <ptr-fail
+              wx:if="{{state === 'fail'}}"
               size="{{iconSize}}"
               color="{{iconColor}}"
             />
@@ -130,7 +129,7 @@
         style="width: {{iconSize}}px; height: {{iconSize}}px;"
       >
         <ptr-arrow
-          wx:if="{{state === 'pull' || state === 'release' || state === 'fail'}}"
+          wx:if="{{state === 'pull' || state === 'release'}}"
           size="{{iconSize}}"
           color="{{iconColor}}"
           direction="{{state === 'release' ? 'up' : 'down'}}"
@@ -146,6 +145,12 @@
 
         <ptr-done
           wx:if="{{state === 'done'}}"
+          size="{{iconSize}}"
+          color="{{iconColor}}"
+        />
+
+        <ptr-fail
+          wx:if="{{state === 'fail'}}"
           size="{{iconSize}}"
           color="{{iconColor}}"
         />

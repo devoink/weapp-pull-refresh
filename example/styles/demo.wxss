@@ -46,7 +46,7 @@
 }
 
 .list {
-  padding: 16px 16px 220px;
+  padding: 16px 16px 270px;
   box-sizing: border-box;
 }
 

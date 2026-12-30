@@ -27,6 +27,7 @@ module.exports = Behavior({
     list: INITIAL_LIST.slice(),
     activePreview: '',
     showDebug: true,
+    mockFail: false,
     refreshing: false
   },
 
@@ -57,6 +58,13 @@ module.exports = Behavior({
       this.setData({ refreshing: true, activePreview: '' })
 
       setTimeout(() => {
+        const refresher = this.selectComponent('#refresher')
+        if (this.data.mockFail) {
+          this.setData({ refreshing: false })
+          if (refresher) refresher.fail()
+          return
+        }
+
         const nextItem = {
           id: String(Date.now()),
           text: '刚刚刷新 · ' + formatTime(new Date())
@@ -65,13 +73,16 @@ module.exports = Behavior({
           list: [nextItem].concat(this.data.list),
           refreshing: false
         })
-        const refresher = this.selectComponent('#refresher')
         if (refresher) refresher.finish()
       }, 1500)
     },
 
     onToggleDebug() {
       this.setData({ showDebug: !this.data.showDebug })
+    },
+
+    onToggleMockFail() {
+      this.setData({ mockFail: !this.data.mockFail })
     },
 
     onPreview(e) {

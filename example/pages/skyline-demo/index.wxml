@@ -43,5 +43,14 @@
       data-state="done"
       bindtap="onPreview"
     >✓ Done 刷新成功</view>
+    <view
+      class="debug-btn {{activePreview === 'fail' ? 'debug-btn--active' : ''}}"
+      data-state="fail"
+      bindtap="onPreview"
+    >✕ Fail 刷新失败</view>
+    <view
+      class="debug-btn debug-btn--right {{mockFail ? 'debug-btn--active' : ''}}"
+      bindtap="onToggleMockFail"
+    >模拟请求失败：{{mockFail ? '开' : '关'}}</view>
   </view>
 </view>

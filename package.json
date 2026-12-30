@@ -19,7 +19,8 @@
   "miniprogram": "miniprogram_dist",
   "types": "miniprogram_dist/types.d.ts",
   "files": [
-    "miniprogram_dist"
+    "miniprogram_dist",
+    "skills"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",

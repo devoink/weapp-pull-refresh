@@ -2,6 +2,16 @@
 
 按给定的 Pull To Refresh 视觉封装的微信小程序组件，同一套代码可在 **WebView** 和 **Skyline** 下使用。
 
+## 效果
+
+| 下拉中 | 松开刷新 | 正在刷新 | 刷新成功 | 刷新失败 |
+| --- | --- | --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/pull.png" width="160" alt="下拉中"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/release.png" width="160" alt="松开刷新"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/loading.png" width="160" alt="正在刷新"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/done.png" width="160" alt="刷新成功"> | <img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/fail.png" width="160" alt="刷新失败"> |
+
+下拉时箭头随距离旋转。以上为 WebView，Skyline 下外观一致：
+
+<img src="https://raw.githubusercontent.com/devoink/weapp-pull-refresh/main/docs/images/skyline.png" width="200" alt="Skyline 下正在刷新">
+
 ## 安装
 
 ```bash
@@ -57,6 +67,16 @@ const refresher = this.selectComponent('#refresher') as PullRefreshInstance
 refresher.finish()
 ```
 
+## 配合 AI 使用
+
+仓库自带一份 [skill](./skills/weapp-pull-refresh/SKILL.md)，Cursor、Claude Code 等 AI 工具安装后，可以按正确的方式接入和排查本组件：
+
+```bash
+npx skills add devoink/weapp-pull-refresh
+```
+
+skill 也随 npm 包一起发布，位于 `node_modules/weapp-pull-refresh/skills`。
+
 ## 状态
 
 | 状态 | 图标 | 文案 |
@@ -65,6 +85,7 @@ refresher.finish()
 | release | 向上箭头 | 松开刷新 |
 | loading | 旋转圆环 | 正在刷新 |
 | done | 圆形勾号 | 刷新成功 |
+| fail | 圆形叉号 | 刷新失败 |
 
 图标文字贴着刷新区底部，跟随列表移动。刷新区高度 = `paddingTop` + 图标文字高度 + `paddingBottom`，默认 `10 + 20 + 10 = 40px`，下拉超过这个高度即可松手刷新。继续下拉时，多出的空间留在图标文字上方。
 
@@ -85,18 +106,19 @@ refresher.finish()
 | enableBackToTop | Boolean | `true` | 点击状态栏回顶 |
 | scrollType | String | Skyline 下默认 `list` | Skyline `scroll-view` 的 `type` |
 | pullText / releaseText / loadingText / doneText / failText | String | 见上表 | 各状态文案 |
-| iconSize | Number | `20` | 箭头、loader、完成图标的边长，单位 px |
+| iconSize | Number | `20` | 箭头、loader、完成、失败图标的边长，单位 px |
 | iconColor | String | `#ffffff` | 图标主色 |
 | iconTrackColor | String | `#555555` | loader 轨道颜色 |
 | debug | Boolean | `false` | 调试用，给刷新区、图标文字、列表区加底色并标注实测高度 |
 
-默认图标是三个独立组件，内部按 32px 设计稿等比缩放：
+默认图标是四个独立组件，内部按 32px 设计稿等比缩放：
 
 | 组件 | 作用 | 主要属性 |
 | --- | --- | --- |
 | `ptr-arrow` | 下拉 / 松开箭头 | `size`、`color`、`direction`（`down` / `up`） |
 | `ptr-loader` | 刷新中圆环 | `size`、`color`、`trackColor`、`background` |
 | `ptr-done` | 刷新成功勾号 | `size`、`color` |
+| `ptr-fail` | 刷新失败叉号 | `size`、`color` |
 
 页面替换某一个图标时，先在页面 JSON 里引入自定义组件，再通过抽象节点接入：
 
@@ -137,7 +159,7 @@ refresher.finish()
 | finish({ duration }?) | 刷新成功，展示完成态后收回 |
 | fail({ duration }?) | 刷新失败，短暂停留后收回 |
 | trigger() | 主动打开刷新态并触发 `refresh` 事件 |
-| preview(state) | 调试用，预览 pull / release / loading / done |
+| preview(state) | 调试用，预览 pull / release / loading / done / fail |
 | clearPreview() | 关闭预览 |
 
 ## Skyline / WebView 兼容说明
@@ -170,9 +192,12 @@ src/                 组件源码
   ptr-arrow/         箭头图标
   ptr-loader/        加载图标
   ptr-done/          完成图标
+  ptr-fail/          失败图标
   types.d.ts         对外类型
 example/             示例小程序，含 WebView 和 Skyline 两个页面
+skills/              供 AI 工具使用的 skill
 scripts/build.js     构建脚本
+docs/images/         README 截图
 miniprogram_dist/    编译产物，发布到 npm 的内容
 ```
 

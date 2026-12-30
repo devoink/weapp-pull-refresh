@@ -1,0 +1,24 @@
+<view class="home">
+  <view class="hero">
+    <text class="hero__kicker">PULL TO REFRESH</text>
+    <text class="hero__title">同一套下拉刷新</text>
+    <text class="hero__desc">组件基于 scroll-view 自定义刷新封装，页面分别跑在 WebView 和 Skyline 下，指示器状态与交互保持一致。</text>
+  </view>
+
+  <view class="card" bindtap="goWebview">
+    <text class="card__label">WEBVIEW</text>
+    <text class="card__title">打开 WebView 示例</text>
+    <text class="card__desc">兼容现有页面，下拉手势由 WXS 逐帧驱动。</text>
+  </view>
+
+  <view class="card" bindtap="goSkyline">
+    <text class="card__label">SKYLINE</text>
+    <text class="card__title">打开 Skyline 示例</text>
+    <text class="card__desc">列表模式 scroll-view，样式按 Skyline 限制做了兼容。</text>
+  </view>
+
+  <view class="usage">
+    <text class="usage__title">接入方式</text>
+    <text class="usage__code">页面引入 pull-refresh，刷新完成后调用 finish()。</text>
+  </view>
+</view>

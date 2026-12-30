@@ -1,0 +1,9 @@
+<view class="ptr-done" style="width: {{size}}px; height: {{size}}px;">
+  <view class="ptr-done__icon" style="transform: scale({{scale}});">
+    <view class="ptr-done__circle" style="border-color: {{color}};"></view>
+    <view class="ptr-done__mark">
+      <view class="ptr-done__arm ptr-done__arm--short" style="background-color: {{color}};"></view>
+      <view class="ptr-done__arm ptr-done__arm--long" style="background-color: {{color}};"></view>
+    </view>
+  </view>
+</view>

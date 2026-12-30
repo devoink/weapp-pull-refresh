@@ -1,0 +1,13 @@
+@import '../../styles/demo.wxss';
+
+.skyline-item {
+  margin: 0 16px 10px;
+}
+
+.skyline-spacer {
+  height: 16px;
+}
+
+.skyline-spacer--bottom {
+  height: 220px;
+}

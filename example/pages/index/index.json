@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "下拉刷新组件",
+  "renderer": "webview",
+  "componentFramework": "glass-easel",
+  "glassEaselWebview": true,
+  "usingComponents": {}
+}

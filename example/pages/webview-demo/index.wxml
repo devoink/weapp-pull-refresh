@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav__bar">
+      <view class="nav__back" bindtap="onBack">返回</view>
+      <view class="nav__title">WebView 刷新</view>
+      <view class="nav__side">{{rendererName}}</view>
+    </view>
+  </view>
+
+  <view class="body" style="height: {{bodyHeight}}px;">
+    <pull-refresh id="refresher" debug="{{showDebug}}" height="{{bodyHeight}}px" bind:refresh="onRefresh">
+      <view class="list">
+        <view class="item" wx:for="{{list}}" wx:key="id">{{item.text}}</view>
+      </view>
+    </pull-refresh>
+  </view>
+
+  <view class="debug-panel">
+    <view class="debug-head">
+      <view class="debug-title">刷新状态模拟 · DEBUG</view>
+      <view
+        class="debug-toggle {{showDebug ? 'debug-toggle--on' : ''}}"
+        bindtap="onToggleDebug"
+      >调试背景：{{showDebug ? '开' : '关'}}</view>
+    </view>
+    <view
+      class="debug-btn {{activePreview === 'pull' ? 'debug-btn--active' : ''}}"
+      data-state="pull"
+      bindtap="onPreview"
+    >↓ Pull 下拉中</view>
+    <view
+      class="debug-btn debug-btn--right {{activePreview === 'release' ? 'debug-btn--active' : ''}}"
+      data-state="release"
+      bindtap="onPreview"
+    >↑ Release 松开刷新</view>
+    <view
+      class="debug-btn {{activePreview === 'loading' ? 'debug-btn--active' : ''}}"
+      data-state="loading"
+      bindtap="onPreview"
+    >◌ Loading 加载中</view>
+    <view
+      class="debug-btn debug-btn--right {{activePreview === 'done' ? 'debug-btn--active' : ''}}"
+      data-state="done"
+      bindtap="onPreview"
+    >✓ Done 刷新成功</view>
+  </view>
+</view>

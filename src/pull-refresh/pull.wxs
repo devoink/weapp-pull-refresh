@@ -1,0 +1,168 @@
+// WebView 下的下拉手势与逐帧动画，运行在视图层，不经过 setData。
+// 不使用原生 refresher：它按每次移动累加并向上取整，按住时的细微抖动会让列表自己往下走。
+// 这里始终由手指的实际位移换算距离，手指不动，列表就不动。
+// Skyline 使用原生 refresher 和 worklet，不走这里的逻辑。
+
+// 刚开始下拉时的跟手比例，之后越拉越紧。取值与 Skyline 的原生回弹对齐
+var PULL_RATIO = 0.52
+// 手指移动超过这个距离才开始下拉，过滤按住时的抖动，单位 px
+var TOUCH_SLOP = 5
+// 松手、收回动画，时长需小于 index.js 中的 COLLAPSE_DURATION
+var SETTLE_TRANSITION = 'transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1)'
+
+// 手指位移 -> 列表位移。跟手比例为 PULL_RATIO * (1 - 列表位移 / 可视高度)^2，
+// 这里是它的积分形式，只取决于手指位置，与移动快慢和事件次数无关
+function damp(moved, viewport) {
+  return viewport * (1 - 1 / ((moved * PULL_RATIO) / viewport + 1))
+}
+
+// damp 的反函数：列表停在 distance 时，相当于手指已移动的距离
+function undamp(distance, viewport) {
+  return (distance * viewport) / (viewport - distance) / PULL_RATIO
+}
+
+function moveTo(owner, distance, transition) {
+  owner.getState().distance = distance
+  var style = {
+    transition: transition || 'none',
+    transform: distance ? 'translateY(' + distance + 'px)' : 'none'
+  }
+  var refresher = owner.selectComponent('.ptr__refresher')
+  var content = owner.selectComponent('.ptr__content')
+  if (refresher) refresher.setStyle(style)
+  if (content) content.setStyle(style)
+}
+
+// 动画参数需与 index.js 中 _applyWorkletStyles 保持一致
+function setProgress(owner, progress) {
+  var opacity = Math.min(progress / 0.6, 1)
+  var icon = owner.selectComponent('.ptr__icon-motion')
+  var arrow = owner.selectComponent('.ptr__arrow-motion')
+  var hint = owner.selectComponent('.ptr__hint-motion')
+  if (icon) icon.setStyle({ opacity: opacity, transform: 'scale(' + (0.5 + 0.5 * progress) + ')' })
+  if (arrow) arrow.setStyle({ transform: 'rotate(' + Math.max(0, progress - 0.5) * 360 + 'deg)' })
+  if (hint) hint.setStyle({ opacity: opacity })
+}
+
+function isAtTop(owner) {
+  var scroll = owner.selectComponent('.ptr__scroll')
+  var content = owner.selectComponent('.ptr__content')
+  if (!scroll || !content) return false
+  var offset = content.getBoundingClientRect().top - scroll.getBoundingClientRect().top
+  return offset - (owner.getState().distance || 0) > -1
+}
+
+function onTouchStart(event, owner) {
+  if (event.currentTarget.dataset.skyline || event.touches.length > 1) return
+  var touch = event.touches[0]
+  var state = owner.getState()
+  state.touchId = touch.identifier
+  state.startX = touch.pageX
+  state.startY = touch.pageY
+  state.lastY = touch.pageY
+  state.pulling = false
+  state.ignored = false
+}
+
+function onTouchMove(event, owner) {
+  var dataset = event.currentTarget.dataset
+  if (dataset.skyline || !dataset.enabled) return
+
+  var state = owner.getState()
+  if (state.ignored) return
+
+  var touch = event.touches[0]
+  var y = touch.pageY
+  // 换了手指时平移起点，避免列表跳动
+  if (touch.identifier !== state.touchId) {
+    state.touchId = touch.identifier
+    state.startX += touch.pageX - state.startX
+    state.startY += y - state.lastY
+    state.lastY = y
+  }
+  var movingDown = y > state.lastY
+  state.lastY = y
+
+  if (!state.pulling) {
+    if (!isAtTop(owner)) {
+      // 列表滚动到顶之后，从到顶的位置开始计算
+      state.startX = touch.pageX
+      state.startY = y
+      return
+    }
+
+    var dx = Math.abs(touch.pageX - state.startX)
+    var dy = y - state.startY
+    if (dx > TOUCH_SLOP && dx > Math.abs(dy)) {
+      state.ignored = true
+      return
+    }
+    if (dy <= 0) return
+    if (dy <= TOUCH_SLOP || !movingDown) return false
+
+    state.pulling = true
+    state.startY += TOUCH_SLOP
+    state.viewport = owner.selectComponent('.ptr__scroll').getBoundingClientRect().height
+    state.base = state.held ? dataset.height : 0
+  }
+
+  var moved = y - state.startY
+  if (moved <= 0) {
+    // 推回起点，把手势交还给列表滚动
+    state.pulling = false
+    state.startY = y
+    moveTo(owner, state.base)
+    if (!state.held) owner.callMethod('onPulling', { detail: { dy: 0 } })
+    return
+  }
+
+  var distance = damp(undamp(state.base, state.viewport) + moved, state.viewport)
+  moveTo(owner, distance)
+  if (!state.held) {
+    setProgress(owner, Math.min(distance / dataset.height, 1))
+    owner.callMethod('onPulling', { detail: { dy: distance } })
+  }
+  // 阻止页面跟随滚动
+  return false
+}
+
+function onTouchEnd(event, owner) {
+  var state = owner.getState()
+  if (event.currentTarget.dataset.skyline || !state.pulling || event.touches.length) return
+  state.pulling = false
+
+  var height = event.currentTarget.dataset.height
+  if (state.held) {
+    moveTo(owner, height, SETTLE_TRANSITION)
+  } else if (event.type !== 'touchcancel' && state.distance >= height) {
+    state.held = true
+    setProgress(owner, 1)
+    moveTo(owner, height, SETTLE_TRANSITION)
+    owner.callMethod('onRefresh')
+  } else {
+    moveTo(owner, 0, SETTLE_TRANSITION)
+    owner.callMethod('onAbort')
+  }
+}
+
+// triggered 由 JS 控制：trigger() 展开刷新区，finish() / fail() 收回
+function onTriggeredChange(triggered, previous, owner, instance) {
+  var dataset = instance.getDataset()
+  var state = owner.getState()
+  if (dataset.skyline || !!triggered === !!state.held) return
+
+  state.held = !!triggered
+  // 手指还按着时，本次手势不再响应
+  state.pulling = false
+  state.ignored = true
+  if (triggered) setProgress(owner, 1)
+  moveTo(owner, triggered ? dataset.height : 0, SETTLE_TRANSITION)
+  if (!triggered) owner.callMethod('onRestore')
+}
+
+module.exports = {
+  onTouchStart: onTouchStart,
+  onTouchMove: onTouchMove,
+  onTouchEnd: onTouchEnd,
+  onTriggeredChange: onTriggeredChange
+}

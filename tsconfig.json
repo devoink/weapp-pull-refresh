@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "lib": ["ES2018"],
+    "module": "CommonJS",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "types": ["miniprogram-api-typings"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noEmitOnError": true,
+    "rootDir": "src",
+    "outDir": "miniprogram_dist"
+  },
+  "include": ["src"]
+}

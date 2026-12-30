@@ -1,0 +1,67 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ptr-done {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.ptr-done__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  transform-origin: center center;
+}
+
+.ptr-done__circle {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  left: 2px;
+  top: 2px;
+  box-sizing: border-box;
+  border-width: 3px;
+  border-style: solid;
+  border-color: #ffffff;
+  border-radius: 50%;
+}
+
+.ptr-done__mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.ptr-done__arm {
+  position: absolute;
+  height: 3px;
+  background-color: #ffffff;
+  border-width: 0;
+  border-style: solid;
+  border-color: #ffffff;
+  border-radius: 2px;
+}
+
+.ptr-done__arm--short {
+  width: 8px;
+  left: 8px;
+  top: 19px;
+  transform: rotate(42deg);
+  transform-origin: right center;
+}
+
+.ptr-done__arm--long {
+  width: 12px;
+  left: 15px;
+  top: 19px;
+  transform: rotate(-50deg);
+  transform-origin: left center;
+}

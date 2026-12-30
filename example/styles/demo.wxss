@@ -1,0 +1,133 @@
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #111111;
+  box-sizing: border-box;
+}
+
+.nav {
+  flex-shrink: 0;
+  background: #111111;
+}
+
+.nav__bar {
+  height: 44px;
+  padding: 0 96px 0 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.nav__back {
+  width: 64px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.nav__title {
+  flex: 1;
+  text-align: center;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.nav__side {
+  width: 72px;
+  text-align: right;
+  color: #888888;
+  font-size: 11px;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+}
+
+.list {
+  padding: 16px 16px 220px;
+  box-sizing: border-box;
+}
+
+.item {
+  padding: 16px;
+  margin-bottom: 10px;
+  background: #202020;
+  border: 1px solid #333333;
+  border-radius: 9px;
+  color: #bbbbbb;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.debug-panel {
+  position: fixed;
+  bottom: 20px;
+  left: 12px;
+  right: 12px;
+  z-index: 99;
+  padding: 14px;
+  background: #292929;
+  border: 1px solid #444444;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+}
+
+.debug-head {
+  width: 100%;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.debug-title {
+  color: #aaaaaa;
+  font-size: 12px;
+}
+
+.debug-toggle {
+  padding: 5px 10px;
+  border: 1px solid #555555;
+  border-radius: 7px;
+  background: #383838;
+  color: #aaaaaa;
+  font-size: 12px;
+  line-height: 16px;
+  box-sizing: border-box;
+}
+
+.debug-toggle--on {
+  background: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
+}
+
+.debug-btn {
+  width: 48%;
+  margin-bottom: 8px;
+  padding: 12px 5px;
+  border: 1px solid #555555;
+  border-radius: 7px;
+  background: #383838;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.debug-btn--right {
+  margin-left: 4%;
+}
+
+.debug-btn--active {
+  background: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
+}

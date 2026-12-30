@@ -1,0 +1,171 @@
+<wxs module="pull" src="./pull.wxs"></wxs>
+
+<view
+  class="ptr"
+  style="height: {{height}}; background: {{debug ? debugColors.list : background}};"
+  data-height="{{refresherHeight}}"
+  data-skyline="{{isSkyline}}"
+  data-enabled="{{enabled}}"
+  triggered="{{triggered}}"
+  change:triggered="{{pull.onTriggeredChange}}"
+  bindtouchstart="{{pull.onTouchStart}}"
+  bindtouchmove="{{pull.onTouchMove}}"
+  bindtouchend="{{pull.onTouchEnd}}"
+  bindtouchcancel="{{pull.onTouchEnd}}"
+>
+  <scroll-view
+    class="ptr__scroll"
+    type="{{innerScrollType}}"
+    scroll-y="{{true}}"
+    enhanced="{{true}}"
+    bounces="{{isSkyline && bounces}}"
+    show-scrollbar="{{showScrollbar}}"
+    enable-back-to-top="{{enableBackToTop}}"
+    scroll-anchoring="{{true}}"
+    scroll-top="{{scrollTop}}"
+    lower-threshold="{{lowerThreshold}}"
+    refresher-enabled="{{isSkyline && enabled}}"
+    refresher-ballistic-refresh-enabled="{{ballisticRefresh}}"
+    refresher-threshold="{{refresherHeight}}"
+    refresher-default-style="none"
+    refresher-background="{{refresherBg}}"
+    refresher-triggered="{{isSkyline && triggered}}"
+    bindtouchstart="onTouchStart"
+    bindscroll="onScroll"
+    worklet:onscrollupdate="onScrollUpdate"
+    bindscrollend="onScrollEnd"
+    bindscrolltolower="onScrollToLower"
+    bindrefresherpulling="onPulling"
+    bindrefresherrefresh="onRefresh"
+    bindrefresherrestore="onRestore"
+    bindrefresherabort="onAbort"
+  >
+    <!-- Skyline 放进原生 refresher；WebView 藏在列表上方，由 pull.wxs 移动 -->
+    <view
+      slot="{{isSkyline ? 'refresher' : ''}}"
+      class="ptr__refresher {{isSkyline ? '' : 'ptr__refresher--webview'}}"
+      style="height: {{refresherHeight}}px; padding-bottom: {{paddingBottom}}px; background: {{debug ? debugColors.refresher : refresherBg}};"
+    >
+      <view
+        class="ptr__fill"
+        style="background: {{debug ? debugColors.refresher : refresherBg}};"
+      ></view>
+
+      <view wx:if="{{debug}}" class="ptr__debug-label ptr__debug-label--left" style="transform: translateY({{-overpull}}px);">
+        <text class="ptr__debug-text">刷新区 {{debugHeights.refresher + overpull}}px</text>
+      </view>
+      <view wx:if="{{debug}}" class="ptr__debug-label ptr__debug-label--right" style="transform: translateY({{-overpull}}px);">
+        <text class="ptr__debug-text">上 {{debugHeights.refresher + overpull - debugHeights.indicator - paddingBottom}} · 图标文字 {{debugHeights.indicator}} · 下 {{paddingBottom}}</text>
+      </view>
+      <view
+        class="ptr__indicator"
+        style="{{debug ? 'background: ' + debugColors.indicator + ';' : ''}}"
+      >
+        <view
+          class="ptr__icon"
+          style="width: {{iconSize}}px; height: {{iconSize}}px;"
+        >
+          <view class="ptr__icon-motion">
+            <view class="ptr__arrow-motion">
+              <ptr-arrow
+                wx:if="{{state === 'pull' || state === 'release'}}"
+                size="{{iconSize}}"
+                color="{{iconColor}}"
+                direction="down"
+              />
+            </view>
+
+            <ptr-arrow
+              wx:if="{{state === 'fail'}}"
+              size="{{iconSize}}"
+              color="{{iconColor}}"
+              direction="down"
+            />
+
+            <ptr-loader
+              wx:if="{{state === 'loading'}}"
+              size="{{iconSize}}"
+              color="{{iconColor}}"
+              track-color="{{iconTrackColor}}"
+              background="{{debug ? debugColors.indicator : refresherBg}}"
+            />
+
+            <ptr-done
+              wx:if="{{state === 'done'}}"
+              size="{{iconSize}}"
+              color="{{iconColor}}"
+            />
+          </view>
+        </view>
+
+        <view class="ptr__hint-box" style="{{hintWidth ? 'width: ' + hintWidth + 'px;' : ''}}">
+          <view class="ptr__hint-motion">
+            <text class="ptr__hint">{{hint}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Skyline 的列表项必须是 scroll-view 的直接子节点，才能按需渲染 -->
+    <slot wx:if="{{isSkyline}}"></slot>
+    <view wx:else class="ptr__content">
+      <slot></slot>
+    </view>
+  </scroll-view>
+
+  <view
+    wx:if="{{previewing}}"
+    class="ptr__preview"
+    style="height: {{refresherHeight}}px; padding-bottom: {{paddingBottom}}px; background: {{debug ? debugColors.refresher : refresherBg}};"
+  >
+    <view wx:if="{{debug}}" class="ptr__debug-label ptr__debug-label--left">
+      <text class="ptr__debug-text">刷新区 {{debugHeights.refresher}}px</text>
+    </view>
+    <view wx:if="{{debug}}" class="ptr__debug-label ptr__debug-label--right">
+      <text class="ptr__debug-text">上 {{debugHeights.refresher + overpull - debugHeights.indicator - paddingBottom}} · 图标文字 {{debugHeights.indicator}} · 下 {{paddingBottom}}</text>
+    </view>
+    <view class="ptr__indicator" style="{{debug ? 'background: ' + debugColors.indicator + ';' : ''}}">
+      <view
+        class="ptr__icon"
+        style="width: {{iconSize}}px; height: {{iconSize}}px;"
+      >
+        <ptr-arrow
+          wx:if="{{state === 'pull' || state === 'release' || state === 'fail'}}"
+          size="{{iconSize}}"
+          color="{{iconColor}}"
+          direction="{{state === 'release' ? 'up' : 'down'}}"
+        />
+
+        <ptr-loader
+          wx:if="{{state === 'loading'}}"
+          size="{{iconSize}}"
+          color="{{iconColor}}"
+          track-color="{{iconTrackColor}}"
+          background="{{debug ? debugColors.indicator : refresherBg}}"
+        />
+
+        <ptr-done
+          wx:if="{{state === 'done'}}"
+          size="{{iconSize}}"
+          color="{{iconColor}}"
+        />
+      </view>
+
+      <view class="ptr__hint-box" style="{{hintWidth ? 'width: ' + hintWidth + 'px;' : ''}}">
+        <text class="ptr__hint">{{hint}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{debug}}" class="ptr__debug-label ptr__debug-label--list">
+    <text class="ptr__debug-text">列表可视区 {{debugHeights.list}}px</text>
+  </view>
+
+  <view class="ptr__measure" aria-hidden="{{true}}">
+    <text class="ptr__hint ptr__measure-item">{{pullText}}</text>
+    <text class="ptr__hint ptr__measure-item">{{releaseText}}</text>
+    <text class="ptr__hint ptr__measure-item">{{loadingText}}</text>
+    <text class="ptr__hint ptr__measure-item">{{doneText}}</text>
+    <text class="ptr__hint ptr__measure-item">{{failText}}</text>
+  </view>
+</view>

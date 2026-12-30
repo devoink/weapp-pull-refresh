@@ -1,0 +1,16 @@
+<view class="ptr-loader" style="width: {{size}}px; height: {{size}}px;">
+  <view class="ptr-loader__icon" style="transform: scale({{scale}});">
+    <view
+      wx:if="{{!isSkyline}}"
+      class="ptr-loader__spinner"
+      style="border-color: {{trackColor}}; border-top-color: {{color}};"
+    ></view>
+    <view
+      wx:else
+      class="ptr-loader__spinner ptr-loader__spinner--skyline"
+      style="background: conic-gradient({{color}} 0deg, {{color}} 90deg, {{trackColor}} 90deg, {{trackColor}} 360deg);"
+    >
+      <view class="ptr-loader__hole" style="background: {{background}};"></view>
+    </view>
+  </view>
+</view>

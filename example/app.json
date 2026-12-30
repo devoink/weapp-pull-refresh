@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/webview-demo/index",
+    "pages/skyline-demo/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "下拉刷新",
+    "navigationBarBackgroundColor": "#111111",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#111111",
+    "backgroundTextStyle": "light",
+    "glassEaselWebview": true
+  },
+  "glassEaselWebview": true,
+  "lazyCodeLoading": "requiredComponents",
+  "componentFramework": "glass-easel",
+  "renderer": "webview",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "defaultContentBox": true,
+      "disableABTest": true,
+      "tagNameStyleIsolation": "legacy",
+      "keyframeStyleIsolation": "legacy",
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

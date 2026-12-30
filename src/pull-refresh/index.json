@@ -1,0 +1,15 @@
+{
+  "component": true,
+  "styleIsolation": "isolated",
+  "componentGenerics": {
+    "ptr-arrow": {
+      "default": "../ptr-arrow/index"
+    },
+    "ptr-loader": {
+      "default": "../ptr-loader/index"
+    },
+    "ptr-done": {
+      "default": "../ptr-done/index"
+    }
+  }
+}

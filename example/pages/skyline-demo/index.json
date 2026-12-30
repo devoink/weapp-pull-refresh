@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "disableScroll": true,
+  "renderer": "skyline",
+  "componentFramework": "glass-easel",
+  "glassEaselWebview": true,
+  "usingComponents": {
+    "pull-refresh": "weapp-pull-refresh/pull-refresh/index"
+  }
+}

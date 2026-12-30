@@ -1,0 +1,37 @@
+{
+  "name": "weapp-pull-refresh",
+  "version": "0.1.0",
+  "description": "微信小程序下拉刷新组件，兼容 Skyline 与 WebView",
+  "keywords": [
+    "miniprogram",
+    "wechat",
+    "weapp",
+    "skyline",
+    "pull-to-refresh",
+    "下拉刷新"
+  ],
+  "license": "MIT",
+  "author": "Devo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devoink/weapp-pull-refresh.git"
+  },
+  "miniprogram": "miniprogram_dist",
+  "types": "miniprogram_dist/types.d.ts",
+  "files": [
+    "miniprogram_dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^5.3.2",
+    "typescript": "^7.1.2"
+  }
+}

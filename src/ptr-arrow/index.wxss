@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ptr-arrow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.ptr-arrow__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  transition: transform 0.25s ease;
+}
+
+.ptr-arrow__body {
+  position: relative;
+  width: 17px;
+  height: 24px;
+}
+
+.ptr-arrow__shaft {
+  position: absolute;
+  left: 7px;
+  top: 0;
+  width: 3px;
+  height: 20px;
+  background-color: #ffffff;
+  border-width: 0;
+  border-style: solid;
+  border-color: #ffffff;
+  border-radius: 2px;
+}
+
+.ptr-arrow__head {
+  position: absolute;
+  left: 2px;
+  bottom: 3px;
+  width: 13px;
+  height: 13px;
+  box-sizing: border-box;
+  background-color: transparent;
+  border-top-width: 0;
+  border-right-width: 3px;
+  border-bottom-width: 3px;
+  border-left-width: 0;
+  border-style: solid;
+  border-top-color: transparent;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+  border-left-color: transparent;
+  border-radius: 0;
+  transform: rotate(45deg);
+  transform-origin: center center;
+}

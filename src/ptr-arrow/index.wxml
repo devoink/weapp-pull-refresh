@@ -1,0 +1,14 @@
+<view class="ptr-arrow" style="width: {{size}}px; height: {{size}}px;">
+  <view
+    class="ptr-arrow__icon {{direction === 'up' ? 'ptr-arrow__icon--up' : ''}}"
+    style="transform: rotate({{direction === 'up' ? 180 : 0}}deg) scale({{scale}});"
+  >
+    <view class="ptr-arrow__body">
+      <view class="ptr-arrow__shaft" style="background-color: {{color}};"></view>
+      <view
+        class="ptr-arrow__head"
+        style="border-right-color: {{color}}; border-bottom-color: {{color}};"
+      ></view>
+    </view>
+  </view>
+</view>

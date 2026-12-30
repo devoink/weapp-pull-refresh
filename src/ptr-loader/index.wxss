@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ptr-loader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.ptr-loader__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  transform-origin: center center;
+}
+
+.ptr-loader__spinner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  left: 2px;
+  top: 2px;
+  box-sizing: border-box;
+  border-width: 3px;
+  border-style: solid;
+  border-color: #555555;
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: ptr-loader-spin 0.75s linear infinite;
+}
+
+.ptr-loader__spinner--skyline {
+  border-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.ptr-loader__hole {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #111111;
+}
+
+@keyframes ptr-loader-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

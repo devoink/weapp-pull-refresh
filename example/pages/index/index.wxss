@@ -1,0 +1,83 @@
+.home {
+  min-height: 100%;
+  padding: 28px 20px 40px;
+  box-sizing: border-box;
+  background: #111111;
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+
+.hero__kicker {
+  display: block;
+  color: #888888;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.hero__title {
+  display: block;
+  color: #ffffff;
+  font-size: 28px;
+  line-height: 36px;
+  margin-bottom: 10px;
+}
+
+.hero__desc {
+  display: block;
+  color: #bbbbbb;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.card {
+  padding: 18px 16px;
+  margin-bottom: 12px;
+  background: #202020;
+  border: 1px solid #333333;
+  border-radius: 12px;
+}
+
+.card__label {
+  display: block;
+  color: #888888;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.card__title {
+  display: block;
+  color: #ffffff;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.card__desc {
+  display: block;
+  color: #bbbbbb;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.usage {
+  margin-top: 18px;
+  padding: 16px;
+  background: #181818;
+  border-radius: 12px;
+}
+
+.usage__title {
+  display: block;
+  color: #ffffff;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.usage__code {
+  display: block;
+  color: #888888;
+  font-size: 13px;
+  line-height: 20px;
+}

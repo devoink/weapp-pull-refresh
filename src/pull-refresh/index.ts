@@ -311,7 +311,7 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
         this.clearPreview()
       }
 
-      if (this.data.state === 'loading' || this.data.state === 'done') {
+      if (this.data.state !== 'pull' && this.data.state !== 'release') {
         return
       }
 
@@ -322,6 +322,9 @@ Component<typeof data, typeof properties, Methods, [], Fields>({
     },
 
     onRefresh() {
+      // Skyline 下 trigger() 把 triggered 置为 true 后，原生会再回调一次，忽略它以免重复请求
+      if (this.data.triggered) return
+
       this._clearTimers()
       this._setBounces(true)
       this._setState('loading')

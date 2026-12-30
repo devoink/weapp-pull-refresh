@@ -84,4 +84,6 @@ TypeScript 项目：`import type { PullRefreshInstance } from 'weapp-pull-refres
 | 一直停在“正在刷新” | 请求的成功、失败分支是否都调用了 `finish()` / `fail()`；`id` 是否和 `selectComponent` 一致 |
 | 拉不动或列表不滚动 | 父节点是否有高度；是否嵌套了 `scroll-view`；`enabled` 是否为 `true` |
 | Skyline 下箭头不跟手、不显示“松开刷新” | `compileWorklet` 是否开启；构建工具压缩时是否删掉了 `'worklet'` 指令（terser 需设 `compress.directives: false`） |
+| “正在刷新”一闪而过 | 请求太快，设置 `min-loading-duration="{{400}}"`，不要在业务代码里加延时 |
+| 从 0.1.x 升级后背景或图标颜色变了 | 0.2.0 起默认背景透明、图标为中性灰；要保持原样，设置 `background="#111111" icon-color="#ffffff" icon-track-color="#555555"` |
 | 需要看刷新区和列表的实际高度 | 临时加上 `debug="{{true}}"`，排查完移除 |

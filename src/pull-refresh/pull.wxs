@@ -7,7 +7,7 @@
 var PULL_RATIO = 0.52
 // 手指移动超过这个距离才开始下拉，过滤按住时的抖动，单位 px
 var TOUCH_SLOP = 5
-// 松手、收回动画，时长需小于 index.js 中的 COLLAPSE_DURATION
+// 松手、收回动画，时长需小于 index.ts 中的 COLLAPSE_DURATION
 var SETTLE_TRANSITION = 'transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1)'
 
 // 手指位移 -> 列表位移。跟手比例为 PULL_RATIO * (1 - 列表位移 / 可视高度)^2，
@@ -33,7 +33,7 @@ function moveTo(owner, distance, transition) {
   if (content) content.setStyle(style)
 }
 
-// 动画参数需与 index.js 中 _applyWorkletStyles 保持一致
+// 动画参数需与 index.ts 中 _applyWorkletStyles 保持一致
 function setProgress(owner, distance, dataset) {
   var height = dataset.height
   var start = dataset.turnStart

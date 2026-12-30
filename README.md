@@ -190,7 +190,7 @@ skill 也随 npm 包一起发布，位于 `node_modules/weapp-pull-refresh/skill
 - Skyline 使用 `scroll-view` 原生 `refresher-*`；WebView 不用原生下拉，手势和动画都在 `pull.wxs` 里处理。原因是 WebView 原生下拉按每次移动累加并向上取整：阻尼很弱，没有距离上限，手指按住时的细微抖动还会让列表自己往下走。
 - 刷新节点写在组件内部，页面侧只放列表内容。
 - Skyline 下自动把 `scroll-view` 设为 `type="list"`。列表项应作为组件的直接子节点，不要再包一层大容器，否则按需渲染会退化。
-- 图标和文字的跟手动画逐帧运行在视图层，不经过 `setData`：WebView 用 WXS 事件响应（`pull.wxs`），Skyline 用 worklet（`index.js` 的 `_applyWorkletStyles`）。两处的动画参数需保持一致。
+- 图标和文字的跟手动画逐帧运行在视图层，不经过 `setData`：WebView 用 WXS 事件响应（`pull.wxs`），Skyline 用 worklet（`index.ts` 的 `_applyWorkletStyles`）。两处的动画参数需保持一致。
 - **Skyline 必须开启 worklet 编译**：在 `project.config.json` 的 `setting` 中设置 `"compileWorklet": true`，否则跟手动画和“松开刷新”状态不会生效，控制台会有警告。
 - WebView 的下拉距离由手指实际位移换算，跟手比例为 `0.52 × (1 - 列表位移 / 可视高度)²`，用于对齐 Skyline 的原生回弹。可在 `pull.wxs` 顶部调整 `PULL_RATIO`（起始跟手比例，默认 `0.52`）和 `TOUCH_SLOP`（开始下拉前忽略的移动距离）；Skyline 的原生阻尼无法调整，改了前者两端手感会不一致。`pulling` 事件的 `dy` 是列表实际移动的距离。
 - WebView 下列表外层会多包一层 `view`，下拉时移动的是它；Skyline 下没有这一层。
